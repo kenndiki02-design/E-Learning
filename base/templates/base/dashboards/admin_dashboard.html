@@ -1,0 +1,221 @@
+{% extends 'base/base.html' %}
+{% load static %}
+
+{% block title %}Admin Dashboard - KND Learn{% endblock %}
+{% block body_class %}dashboard-page{% endblock %}
+
+{% block content %}
+
+<section class="dashboard section">
+    <div class="container">
+        <div class="row">
+
+            <!-- Sidebar -->
+            <div class="col-md-3">
+                <div class="card shadow-sm border-0 mb-4">
+                    <div class="card-body text-center">
+                        <div class="mb-3">
+                            <i class="bi bi-shield-check" style="font-size: 5rem; color: #0d6efd;"></i>
+                        </div>
+                        <h5>{{ request.user.get_full_name|default:request.user.username }}</h5>
+                        <p class="text-muted small">Administrator</p>
+                        <a href="{% url 'logout' %}" class="btn btn-outline-danger btn-sm w-100">
+                            <i class="bi bi-box-arrow-right"></i> Logout
+                        </a>
+                    </div>
+                </div>
+
+                <div class="list-group">
+                    <a href="{% url 'admin_dashboard' %}" class="list-group-item list-group-item-action active">
+                        <i class="bi bi-speedometer2"></i> Dashboard
+                    </a>
+                    <a href="/admin/" class="list-group-item list-group-item-action">
+                        <i class="bi bi-gear"></i> Django Admin
+                    </a>
+                </div>
+            </div>
+
+            <!-- Main Content -->
+            <div class="col-md-9">
+                <h2 class="mb-4">Admin Dashboard</h2>
+
+                <!-- Pending Approvals Alert -->
+                {% if pending_count > 0 %}
+                <div class="alert alert-warning alert-dismissible fade show" role="alert">
+                    <i class="bi bi-exclamation-triangle-fill me-2"></i>
+                    <strong>{{ pending_count }}</strong> user(s) are waiting for approval!
+                    <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+                </div>
+                {% endif %}
+
+                <!-- Stats Cards -->
+                <div class="row mb-4">
+                    <div class="col-md-3 mb-3">
+                        <div class="card shadow-sm border-0 bg-primary text-white">
+                            <div class="card-body">
+                                <h6 class="card-title"><i class="bi bi-people"></i> Students</h6>
+                                <h2>{{ total_students }}</h2>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-3 mb-3">
+                        <div class="card shadow-sm border-0 bg-success text-white">
+                            <div class="card-body">
+                                <h6 class="card-title"><i class="bi bi-person-badge"></i> Instructors</h6>
+                                <h2>{{ total_instructors }}</h2>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-3 mb-3">
+                        <div class="card shadow-sm border-0 bg-info text-white">
+                            <div class="card-body">
+                                <h6 class="card-title"><i class="bi bi-book"></i> Courses</h6>
+                                <h2>{{ total_courses }}</h2>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-3 mb-3">
+                        <div class="card shadow-sm border-0 bg-warning text-white">
+                            <div class="card-body">
+                                <h6 class="card-title"><i class="bi bi-clock-history"></i> Pending</h6>
+                                <h2>{{ pending_count }}</h2>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Pending Approvals -->
+                {% if pending_users %}
+                <div class="card shadow-sm border-0 mb-4">
+                    <div class="card-header bg-white">
+                        <h5 class="mb-0">
+                            <i class="bi bi-hourglass-split text-warning"></i> Pending Approvals
+                        </h5>
+                    </div>
+                    <div class="card-body">
+                        <div class="table-responsive">
+                            <table class="table table-hover">
+                                <thead>
+                                    <tr>
+                                        <th>User</th>
+                                        <th>Email</th>
+                                        <th>Role</th>
+                                        <th>Joined</th>
+                                        <th>Actions</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    {% for user in pending_users %}
+                                    <tr>
+                                        <td>
+                                            <strong>{{ user.get_full_name|default:user.username }}</strong>
+                                        </td>
+                                        <td>{{ user.email }}</td>
+                                        <td>
+                                            <span class="badge bg-secondary">{{ user.get_role_display }}</span>
+                                        </td>
+                                        <td>{{ user.date_joined|date:"M d, Y" }}</td>
+                                        <td>
+                                            <form method="post" action="{% url 'approve_user' user.id %}"
+                                                style="display: inline;">
+                                                {% csrf_token %}
+                                                <button type="submit" class="btn btn-sm btn-success" title="Approve">
+                                                    <i class="bi bi-check-circle"></i>
+                                                </button>
+                                            </form>
+                                            <form method="post" action="{% url 'reject_user' user.id %}"
+                                                style="display: inline;">
+                                                {% csrf_token %}
+                                                <button type="submit" class="btn btn-sm btn-danger" title="Reject">
+                                                    <i class="bi bi-x-circle"></i>
+                                                </button>
+                                            </form>
+                                            <a href="/admin/base/user/{{ user.id }}/change/" class="btn btn-sm btn-info"
+                                                title="Edit in Admin">
+                                                <i class="bi bi-pencil"></i>
+                                            </a>
+                                        </td>
+                                    </tr>
+                                    {% endfor %}
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+                {% endif %}
+
+                <!-- Recent Students -->
+                <div class="card shadow-sm border-0 mb-4">
+                    <div class="card-header bg-white">
+                        <h5 class="mb-0"><i class="bi bi-people"></i> Recent Students</h5>
+                    </div>
+                    <div class="card-body">
+                        <div class="table-responsive">
+                            <table class="table">
+                                <thead>
+                                    <tr>
+                                        <th>Name</th>
+                                        <th>Email</th>
+                                        <th>Status</th>
+                                        <th>Joined</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    {% for student in recent_students %}
+                                    <tr>
+                                        <td>{{ student.get_full_name|default:student.username }}</td>
+                                        <td>{{ student.email }}</td>
+                                        <td>
+                                            {% if student.is_approved %}
+                                            <span class="badge bg-success">Approved</span>
+                                            {% else %}
+                                            <span class="badge bg-warning">Pending</span>
+                                            {% endif %}
+                                        </td>
+                                        <td>{{ student.date_joined|date:"M d, Y" }}</td>
+                                    </tr>
+                                    {% endfor %}
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Recent Courses -->
+                <div class="card shadow-sm border-0">
+                    <div class="card-header bg-white">
+                        <h5 class="mb-0"><i class="bi bi-book"></i> Recent Courses</h5>
+                    </div>
+                    <div class="card-body">
+                        <div class="table-responsive">
+                            <table class="table">
+                                <thead>
+                                    <tr>
+                                        <th>Title</th>
+                                        <th>Instructor</th>
+                                        <th>Category</th>
+                                        <th>Created</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    {% for course in recent_courses %}
+                                    <tr>
+                                        <td>{{ course.title }}</td>
+                                        <td>{{ course.instructor.get_full_name }}</td>
+                                        <td><span class="badge bg-info">{{ course.category }}</span></td>
+                                        <td>{{ course.created_at|date:"M d, Y" }}</td>
+                                    </tr>
+                                    {% endfor %}
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+
+        </div>
+    </div>
+</section>
+
+{% endblock %}

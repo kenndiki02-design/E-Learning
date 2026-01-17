@@ -1,0 +1,97 @@
+{% extends 'base/base.html' %}
+{% load static %}
+
+{% block title %}Register - KND Learn{% endblock %}
+{% block body_class %}register-page{% endblock %}
+
+{% block content %}
+
+<!-- Page Title -->
+<div class="page-title" data-aos="fade">
+    <div class="heading">
+        <div class="container">
+            <div class="row d-flex justify-content-center text-center">
+                <div class="col-lg-8">
+                    <h1>Create Your Account</h1>
+                    <p class="mb-0">Join KND Learn as a Student or Instructor and start your learning journey today!</p>
+                </div>
+            </div>
+        </div>
+    </div>
+    <nav class="breadcrumbs">
+        <div class="container">
+            <ol>
+                <li><a href="{% url 'index' %}">Home</a></li>
+                <li class="current">Register</li>
+            </ol>
+        </div>
+    </nav>
+</div><!-- End Page Title -->
+
+<!-- Registration Choice Section -->
+<section id="register-choice" class="section">
+    <div class="container" data-aos="fade-up">
+        <div class="row justify-content-center">
+
+            <!-- Student Registration -->
+            <div class="col-lg-5 col-md-6 mb-4">
+                <div class="card h-100 shadow-sm border-0">
+                    <div class="card-body text-center p-5">
+                        <div class="mb-4">
+                            <i class="bi bi-person-fill" style="font-size: 4rem; color: #5fcf80;"></i>
+                        </div>
+                        <h3 class="card-title mb-3">Register as Student</h3>
+                        <p class="card-text text-muted mb-4">
+                            Access hundreds of courses, learn from expert instructors, and earn certificates.
+                        </p>
+                        <ul class="text-start mb-4">
+                            <li>Enroll in courses</li>
+                            <li>Track your progress</li>
+                            <li>Earn certificates</li>
+                            <li>Interactive learning</li>
+                        </ul>
+                        <a href="{% url 'student_register' %}" class="btn btn-primary btn-lg w-100">
+                            <i class="bi bi-person-plus"></i> Register as Student
+                        </a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Instructor Registration -->
+            <div class="col-lg-5 col-md-6 mb-4">
+                <div class="card h-100 shadow-sm border-0">
+                    <div class="card-body text-center p-5">
+                        <div class="mb-4">
+                            <i class="bi bi-mortarboard-fill" style="font-size: 4rem; color: #3b7ddd;"></i>
+                        </div>
+                        <h3 class="card-title mb-3">Register as Instructor</h3>
+                        <p class="card-text text-muted mb-4">
+                            Share your knowledge, create courses, and inspire students worldwide.
+                        </p>
+                        <ul class="text-start mb-4">
+                            <li>Create and manage courses</li>
+                            <li>Build your audience</li>
+                            <li>Earn from teaching</li>
+                            <li>Professional dashboard</li>
+                        </ul>
+                        <a href="{% url 'instructor_register' %}" class="btn btn-success btn-lg w-100">
+                            <i class="bi bi-person-plus"></i> Register as Instructor
+                        </a>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+
+        <div class="row mt-4">
+            <div class="col-12 text-center">
+                <p class="text-muted">
+                    Already have an account? <a href="{% url 'login' %}" class="fw-bold">Login here</a>
+                </p>
+            </div>
+        </div>
+
+    </div>
+</section>
+
+{% endblock %}

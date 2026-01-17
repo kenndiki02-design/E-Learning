@@ -1,0 +1,333 @@
+{% extends 'base/base.html' %}
+{% load static %}
+
+{% block title %}Nature Club E-learning{% endblock %}
+{% block body_class %}index-page{% endblock %}
+
+{% block content %}
+
+<!-- Hero Section -->
+<section id="hero" class="hero section dark-background">
+
+  <img src="{% static 'img/pics/carousel 1.jpg' %}" alt="" data-aos="fade-in">
+
+  <div class="container">
+    <h2 data-aos="fade-up" data-aos-delay="100">Learning Today,<br>Leading Tomorrow</h2>
+    <p data-aos="fade-up" data-aos-delay="200">Join us today and grow your skills with us<br>For the Love of Nature we
+      keep it Green and Clean</p>
+    <div class="d-flex mt-4" data-aos="fade-up" data-aos-delay="300">
+      <a href="{% url 'courses' %}" class="btn-get-started">Get Started</a>
+    </div>
+  </div>
+
+</section><!-- /Hero Section -->
+
+<!-- About Section -->
+<section id="about" class="about section">
+
+  <div class="container">
+
+    <div class="row gy-4">
+
+      <div class="col-lg-6 order-1 order-lg-2" data-aos="fade-up" data-aos-delay="100">
+        <img src="{% static 'img/pics/about.jpg' %}" class="img-fluid" alt="">
+      </div>
+
+      <div class="col-lg-6 order-2 order-lg-1 content" data-aos="fade-up" data-aos-delay="200">
+        <h3>Welcome to KarU Nature Club E-Learning</h3>
+        <p class="fst-italic">
+          We are devoted to grow peoples technical skills as they tend to step outside to the real world. Get taught by
+          our able skilled instructors.
+        </p>
+        <p>We offer courses like:</p>
+        <ul>
+          <li><i class="bi bi-check-circle"></i> <span>Web Design and Development</span>
+          </li>
+          <li><i class="bi bi-check-circle"></i> <span>Photography</span>
+          </li>
+          <li><i class="bi bi-check-circle"></i> <span>Video and Photo Editing</span>
+          </li>
+          <li><i class="bi bi-check-circle"></i> <span>Graphic Design</span>
+          </li>
+        </ul>
+        <a href="{% url 'about' %}" class="read-more"><span>Read More</span><i class="bi bi-arrow-right"></i></a>
+      </div>
+
+    </div>
+
+  </div>
+
+</section><!-- /About Section -->
+
+<!-- Counts Section -->
+<section id="counts" class="section counts light-background">
+
+  <div class="container" data-aos="fade-up" data-aos-delay="100">
+
+    <div class="row gy-4">
+
+      <div class="col-lg-3 col-md-6">
+        <div class="stats-item text-center w-100 h-100">
+          <span data-purecounter-start="0" data-purecounter-end="32" data-purecounter-duration="1"
+            class="purecounter"></span>
+          <p>Students</p>
+        </div>
+      </div><!-- End Stats Item -->
+
+      <div class="col-lg-3 col-md-6">
+        <div class="stats-item text-center w-100 h-100">
+          <span data-purecounter-start="0" data-purecounter-end="4" data-purecounter-duration="1"
+            class="purecounter"></span>
+          <p>Courses</p>
+        </div>
+      </div><!-- End Stats Item -->
+
+      <div class="col-lg-3 col-md-6">
+        <div class="stats-item text-center w-100 h-100">
+          <span data-purecounter-start="0" data-purecounter-end="6" data-purecounter-duration="1"
+            class="purecounter"></span>
+          <p>Events</p>
+        </div>
+      </div><!-- End Stats Item -->
+
+      <div class="col-lg-3 col-md-6">
+        <div class="stats-item text-center w-100 h-100">
+          <span data-purecounter-start="0" data-purecounter-end="6" data-purecounter-duration="1"
+            class="purecounter"></span>
+          <p>Trainers</p>
+        </div>
+      </div><!-- End Stats Item -->
+
+    </div>
+
+  </div>
+
+</section><!-- /Counts Section -->
+
+<!-- Why Us Section -->
+<section id="why-us" class="section why-us">
+
+  <div class="container">
+
+    <div class="row gy-4">
+
+      <div class="col-lg-4" data-aos="fade-up" data-aos-delay="100">
+        <div class="why-box">
+          <h3>Why Choose Us?</h3>
+          <p>
+            We are a dedicated department of Nature Club to growing skills for poeple technically so as to get skills in
+            the current worldwhich requires one to have technical skills so as to survive the technological world</p>
+          <div class="text-center">
+            <a href="#" class="more-btn"><span>Learn More</span> <i class="bi bi-chevron-right"></i></a>
+          </div>
+        </div>
+      </div><!-- End Why Box -->
+
+      <div class="col-lg-8 d-flex align-items-stretch">
+        <div class="row gy-4" data-aos="fade-up" data-aos-delay="200">
+
+          <div class="col-xl-4">
+            <div class="icon-box d-flex flex-column justify-content-center align-items-center">
+              <i class="bi bi-clipboard-data"></i>
+              <h4>Career-Focused</h4>
+              <p>It is focused on growing one career in the tech sector as we tend to offer certificates.</p>
+            </div>
+          </div><!-- End Icon Box -->
+
+          <div class="col-xl-4" data-aos="fade-up" data-aos-delay="300">
+            <div class="icon-box d-flex flex-column justify-content-center align-items-center">
+              <i class="bi bi-gem"></i>
+              <h4>Ullamco laboris ladore pan</h4>
+              <p>Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt</p>
+            </div>
+          </div><!-- End Icon Box -->
+
+          <div class="col-xl-4" data-aos="fade-up" data-aos-delay="400">
+            <div class="icon-box d-flex flex-column justify-content-center align-items-center">
+              <i class="bi bi-inboxes"></i>
+              <h4>Labore consequatur incidid dolore</h4>
+              <p>Aut suscipit aut cum nemo deleniti aut omnis. Doloribus ut maiores omnis facere</p>
+            </div>
+          </div><!-- End Icon Box -->
+
+        </div>
+      </div>
+
+    </div>
+
+  </div>
+
+</section><!-- /Why Us Section -->
+
+<!-- Features Section -->
+<section id="features" class="features section">
+
+  <div class="container">
+
+    <div class="row gy-4">
+
+      <div class="col-lg-3 col-md-4" data-aos="fade-up" data-aos-delay="100">
+        <div class="features-item">
+          <i class="bi bi-eye" style="color: #ffbb2c;"></i>
+          <h3><a href="" class="stretched-link">Web Design and Development</a></h3>
+        </div>
+      </div><!-- End Feature Item -->
+
+      <div class="col-lg-3 col-md-4" data-aos="fade-up" data-aos-delay="200">
+        <div class="features-item">
+          <i class="bi bi-infinity" style="color: #5578ff;"></i>
+          <h3><a href="" class="stretched-link">Graphic Design</a></h3>
+        </div>
+      </div><!-- End Feature Item -->
+
+      <div class="col-lg-3 col-md-4" data-aos="fade-up" data-aos-delay="300">
+        <div class="features-item">
+          <i class="bi bi-mortarboard" style="color: #e80368;"></i>
+          <h3><a href="" class="stretched-link">Video & PhotoEditing</a></h3>
+        </div>
+      </div><!-- End Feature Item -->
+
+      <div class="col-lg-3 col-md-4" data-aos="fade-up" data-aos-delay="800">
+        <div class="features-item">
+          <i class="bi bi-camera-video" style="color: #4233ff;"></i>
+          <h3><a href="" class="stretched-link">Live Classes</a></h3>
+        </div>
+      </div><!-- End Feature Item -->
+
+    </div>
+
+  </div>
+
+</section><!-- /Features Section -->
+
+<!-- Courses Section -->
+<section id="courses" class="courses section">
+
+  <!-- Section Title -->
+  <div class="container section-title" data-aos="fade-up">
+    <h2>Courses</h2>
+    <p>Popular Courses</p>
+  </div><!-- End Section Title -->
+
+  <div class="container">
+
+    <div class="row">
+
+      {% for course in courses|slice:":3" %}
+      <div class="col-lg-4 col-md-6 d-flex align-items-stretch" data-aos="zoom-in"
+        data-aos-delay="{{ forloop.counter }}00">
+        <div class="course-item">
+          {% if course.image %}
+          <img src="{{ course.image.url }}" class="img-fluid" alt="{{ course.title }}">
+          {% else %}
+          <img src="{% static 'img/pics/web development.jpg' %}" class="img-fluid" alt="...">
+          {% endif %}
+          <div class="course-content">
+            <div class="d-flex justify-content-between align-items-center mb-3">
+              <p class="category">Web Design</p>
+              <p class="price">free</p>
+            </div>
+
+            <h3><a href="{% url 'course_details' course.id %}">Web Development</a></h3>
+            <p class="description">{{ course.description|truncatewords:20 }}</p>
+            <div class="trainer d-flex justify-content-between align-items-center">
+              <div class="trainer-profile d-flex align-items-center">
+                {% if course.instructor.profile_picture %}
+                <img src="{{ course.instructor.profile_picture.url }}" class="img-fluid" alt="">
+                {% else %}
+                <img src="{% static 'img/pics/KEN IN.jpg' %}" class="img-fluid" alt="">
+                {% endif %}
+                <a href="" class="trainer-link">Spectre</a>
+              </div>
+              <div class="trainer-rank d-flex align-items-center">
+                <i class="bi bi-person user-icon"></i>&nbsp;{{ course.enrollments.count }}
+              </div>
+            </div>
+          </div>
+        </div>
+      </div> <!-- End Course Item-->
+      {% empty %}
+      <div class="col-12 text-center">
+        <p>New courses coming soon!</p>
+      </div>
+      {% endfor %}
+
+    </div>
+
+  </div>
+
+  </div>
+
+</section><!-- /Courses Section -->
+
+<!-- Trainers Index Section -->
+<section id="trainers-index" class="section trainers-index">
+
+  <div class="container">
+
+    <div class="row">
+
+      <div class="col-lg-4 col-md-6 d-flex" data-aos="fade-up" data-aos-delay="100">
+        <div class="member">
+          <img src="{% static 'img/pics/KEN IN.jpg' %}" class="img-fluid" alt="">
+          <div class="member-content">
+            <h4>Spectre</h4>
+            <span>Web Development, Video and Photo Editing</span>
+            <p>
+              Ones carreer is determined by ones skills and the efforts he puts into getting those skills.
+            </p>
+            <div class="social">
+              <a href=""><i class="bi bi-twitter-x"></i></a>
+              <a href=""><i class="bi bi-facebook"></i></a>
+              <a href=""><i class="bi bi-instagram"></i></a>
+              <a href=""><i class="bi bi-linkedin"></i></a>
+            </div>
+          </div>
+        </div>
+      </div><!-- End Team Member -->
+
+      <div class="col-lg-4 col-md-6 d-flex" data-aos="fade-up" data-aos-delay="200">
+        <div class="member">
+          <img src="{% static 'img/pics/KINGS IN.jpg' %}" class="img-fluid" alt="">
+          <div class="member-content">
+            <h4>Kings</h4>
+            <span>Web Development, Video and Photo Editing</span>
+            <p>
+              With technical skills you get to open more doors to opportunities.
+            </p>
+            <div class="social">
+              <a href=""><i class="bi bi-twitter-x"></i></a>
+              <a href=""><i class="bi bi-facebook"></i></a>
+              <a href=""><i class="bi bi-instagram"></i></a>
+              <a href=""><i class="bi bi-linkedin"></i></a>
+            </div>
+          </div>
+        </div>
+      </div><!-- End Team Member -->
+
+      <div class="col-lg-4 col-md-6 d-flex" data-aos="fade-up" data-aos-delay="300">
+        <div class="member">
+          <img src="{% static 'img/pics/KAJUNIOUR IN (2).jpg' %}" class="img-fluid" alt="">
+          <div class="member-content">
+            <h4>KAJUNIOUR</h4>
+            <span>Graphic Design</span>
+            <p>
+              Create visuallyappealing logos, posters and banners for your brand.
+            </p>
+            <div class="social">
+              <a href=""><i class="bi bi-twitter-x"></i></a>
+              <a href=""><i class="bi bi-facebook"></i></a>
+              <a href=""><i class="bi bi-instagram"></i></a>
+              <a href=""><i class="bi bi-linkedin"></i></a>
+            </div>
+          </div>
+        </div>
+      </div><!-- End Team Member -->
+
+    </div>
+
+  </div>
+
+</section><!-- /Trainers Index Section -->
+
+{% endblock %}

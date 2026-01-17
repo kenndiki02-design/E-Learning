@@ -1,0 +1,184 @@
+{% extends 'base/base.html' %}
+{% load static %}
+
+{% block title %}Student Dashboard - KND Learn{% endblock %}
+{% block body_class %}dashboard-page{% endblock %}
+
+{% block content %}
+
+<section class="dashboard section">
+    <div class="container">
+        <div class="row">
+
+            <!-- Sidebar -->
+            <div class="col-md-3">
+                <div class="card shadow-sm border-0 mb-4">
+                    <div class="card-body text-center">
+                        <div class="mb-3">
+                            <i class="bi bi-person-circle" style="font-size: 5rem; color: #5fcf80;"></i>
+                        </div>
+                        <h5>{{ request.user.get_full_name|default:request.user.username }}</h5>
+                        <p class="text-muted small">Student</p>
+                        <a href="{% url 'student_profile' %}" class="btn btn-outline-primary btn-sm w-100 mb-2">
+                            <i class="bi bi-pencil"></i> Edit Profile
+                        </a>
+                        <a href="{% url 'logout' %}" class="btn btn-outline-danger btn-sm w-100">
+                            <i class="bi bi-box-arrow-right"></i> Logout
+                        </a>
+                    </div>
+                </div>
+
+                <div class="list-group">
+                    <a href="{% url 'student_dashboard' %}" class="list-group-item list-group-item-action active">
+                        <i class="bi bi-speedometer2"></i> Dashboard
+                    </a>
+                    <a href="{% url 'courses' %}" class="list-group-item list-group-item-action">
+                        <i class="bi bi-book"></i> Browse Courses
+                    </a>
+                    <a href="{% url 'student_profile' %}" class="list-group-item list-group-item-action">
+                        <i class="bi bi-person"></i> My Profile
+                    </a>
+                </div>
+            </div>
+
+            <!-- Main Content -->
+            <div class="col-md-9">
+                <h2 class="mb-4">Student Dashboard</h2>
+
+                <!-- Stats Cards -->
+                <div class="row mb-4">
+                    <div class="col-md-4 mb-3">
+                        <div class="card shadow-sm border-0 bg-primary text-white">
+                            <div class="card-body">
+                                <h6 class="card-title"><i class="bi bi-book"></i> Enrolled Courses</h6>
+                                <h2>{{ total_enrolled }}</h2>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-4 mb-3">
+                        <div class="card shadow-sm border-0 bg-success text-white">
+                            <div class="card-body">
+                                <h6 class="card-title"><i class="bi bi-check-circle"></i> Completed</h6>
+                                <h2>{{ completed_courses }}</h2>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-4 mb-3">
+                        <div class="card shadow-sm border-0 bg-info text-white">
+                            <div class="card-body">
+                                <h6 class="card-title"><i class="bi bi-clock-history"></i> In Progress</h6>
+                                <h2>{{ total_enrolled|add:"-"|add:completed_courses }}</h2>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Enrolled Courses -->
+                <div class="card shadow-sm border-0 mb-4">
+                    <div class="card-header bg-white">
+                        <h5 class="mb-0"><i class="bi bi-journal-bookmark"></i> My Courses</h5>
+                    </div>
+                    <div class="card-body">
+                        {% if enrollments %}
+                        <div class="table-responsive">
+                            <table class="table">
+                                <thead>
+                                    <tr>
+                                        <th>Course</th>
+                                        <th>Instructor</th>
+                                        <th>Progress</th>
+                                        <th>Status</th>
+                                        <th>Action</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    {% for enrollment in enrollments %}
+                                    <tr>
+                                        <td>
+                                            <strong>{{ enrollment.course.title }}</strong><br>
+                                            <small class="text-muted">{{ enrollment.course.category }}</small>
+                                        </td>
+                                        <td>{{ enrollment.course.instructor.get_full_name }}</td>
+                                        <td>
+                                            <div class="progress" style="height: 20px;">
+                                                <div class="progress-bar" role="progressbar"
+                                                    style="width: {{ enrollment.progress }}%;"
+                                                    aria-valuenow="{{ enrollment.progress }}" aria-valuemin="0"
+                                                    aria-valuemax="100">
+                                                    {{ enrollment.progress }}%
+                                                </div>
+                                            </div>
+                                        </td>
+                                        <td>
+                                            {% if enrollment.completed %}
+                                            <span class="badge bg-success">Completed</span>
+                                            {% else %}
+                                            <span class="badge bg-primary">In Progress</span>
+                                            {% endif %}
+                                        </td>
+                                        <td>
+                                            {% if enrollment.completed %}
+                                            <a href="{% url 'view_certificate' enrollment.id %}"
+                                                class="btn btn-sm btn-outline-success">
+                                                <i class="bi bi-patch-check"></i> Certificate
+                                            </a>
+                                            {% else %}
+                                            <a href="{% url 'complete_course' enrollment.id %}"
+                                                class="btn btn-sm btn-outline-secondary"
+                                                onclick="return confirm('Mark this course as complete?')">
+                                                Complete
+                                            </a>
+                                            {% endif %}
+                                        </td>
+                                    </tr>
+                                    {% endfor %}
+                                </tbody>
+                            </table>
+                        </div>
+                        {% else %}
+                        <div class="text-center py-5">
+                            <i class="bi bi-inbox" style="font-size: 3rem; color: #ccc;"></i>
+                            <p class="text-muted mt-3">You haven't enrolled in any courses yet.</p>
+                            <a href="{% url 'courses' %}" class="btn btn-primary">Browse Courses</a>
+                        </div>
+                        {% endif %}
+                    </div>
+                </div>
+
+                <!-- Available Courses -->
+                {% if available_courses %}
+                <div class="card shadow-sm border-0">
+                    <div class="card-header bg-white">
+                        <h5 class="mb-0"><i class="bi bi-star"></i> Recommended Courses</h5>
+                    </div>
+                    <div class="card-body">
+                        <div class="row">
+                            {% for course in available_courses %}
+                            <div class="col-md-6 mb-3">
+                                <div class="card h-100">
+                                    <div class="card-body">
+                                        <h6 class="card-title">{{ course.title }}</h6>
+                                        <p class="card-text small text-muted">{{ course.description|truncatewords:15 }}
+                                        </p>
+                                        <p class="mb-2">
+                                            <span class="badge bg-secondary">{{ course.category }}</span>
+                                            <span class="text-success fw-bold">${{ course.price }}</span>
+                                        </p>
+                                        <a href="{% url 'course_details' course.id %}"
+                                            class="btn btn-sm btn-outline-primary">View
+                                            Details</a>
+                                    </div>
+                                </div>
+                            </div>
+                            {% endfor %}
+                        </div>
+                    </div>
+                </div>
+                {% endif %}
+
+            </div>
+
+        </div>
+    </div>
+</section>
+{% endblock %}

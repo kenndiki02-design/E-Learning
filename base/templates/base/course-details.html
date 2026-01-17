@@ -1,0 +1,360 @@
+{% extends 'base/base.html' %}
+{% load static %}
+
+{% block title %}Course Details - Nature Club E-learning{% endblock %}
+{% block body_class %}course-details-page{% endblock %}
+
+{% block content %}
+
+<!-- Page Title -->
+<div class="page-title" data-aos="fade">
+  <div class="heading">
+    <div class="container">
+      <div class="row d-flex justify-content-center text-center">
+        <div class="col-lg-8">
+          <h1>Course Details</h1>
+          <p class="mb-0">Odio et unde deleniti. Deserunt numquam exercitationem. Officiis quo odio sint voluptas
+            consequatur ut a odio voluptatem. Sit dolorum debitis veritatis natus dolores. Quasi ratione sint. Sit
+            quaerat ipsum dolorem.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+  <nav class="breadcrumbs">
+    <div class="container">
+      <ol>
+        <li><a href="{% url 'index' %}">Home</a></li>
+        <li class="current">Course Details</li>
+      </ol>
+    </div>
+  </nav>
+</div><!-- End Page Title -->
+
+<!-- Course Details Section -->
+<section id="course-details" class="course-details section">
+
+  <div class="container" data-aos="fade-up" data-aos-delay="100">
+
+    <div class="row">
+      <div class="col-lg-8">
+
+        <!-- Course Header -->
+        <div class="course-header" data-aos="fade-up" data-aos-delay="200">
+          <div class="course-image">
+            {% if course.image %}
+            <img src="{{ course.image.url }}" alt="{{ course.title }}" class="img-fluid">
+            {% else %}
+            <img src="{% static 'img/pics/web development.jpg' %}" alt="Course Image" class="img-fluid">
+            {% endif %}
+          </div>
+          <div class="course-meta">
+            <div class="instructor">
+              {% if course.instructor.profile_picture %}
+              <img src="{{ course.instructor.profile_picture.url }}" alt="Instructor" class="instructor-avatar">
+              {% else %}
+              <img src="{% static 'img/pics/KEN IN.jpg' %}" alt="Instructor" class="instructor-avatar">
+              {% endif %}
+              <div class="instructor-info">
+                <h6>{{ course.instructor.get_full_name|default:course.instructor.username }}</h6>
+                <span>{{ course.instructor.bio|truncatechars:50|default:"Instructor" }}</span>
+              </div>
+            </div>
+            <div class="course-stats">
+              <div class="stat-item">
+                <i class="bi bi-people"></i>
+                <span>{{ course.enrollments.count }} students</span>
+              </div>
+              <div class="stat-item">
+                <i class="bi bi-clock"></i>
+                <span>40 hours</span>
+              </div>
+              <div class="stat-item">
+                <i class="bi bi-calendar"></i>
+                <span>Updated {{ course.updated_at|date:"M Y" }}</span>
+              </div>
+            </div>
+          </div>
+        </div><!-- End Course Header -->
+
+        <!-- Course Content -->
+        <div class="course-content" data-aos="fade-up" data-aos-delay="300">
+          <h2>{{ course.title }}</h2>
+
+          <div class="course-description">
+            <p>{{ course.description|linebreaks }}</p>
+          </div>
+
+          <div class="what-you-learn">
+            <h3>What You'll Learn</h3>
+            <div class="row">
+              <div class="col-md-6">
+                <ul class="learn-list">
+                  <li><i class="bi bi-check-circle"></i>Comprehensive understanding of the subject</li>
+                  <li><i class="bi bi-check-circle"></i>Practical hands-on experience</li>
+                </ul>
+              </div>
+              <div class="col-md-6">
+                <ul class="learn-list">
+                  <li><i class="bi bi-check-circle"></i>Direct instructor feedback</li>
+                  <li><i class="bi bi-check-circle"></i>Collaborative learning environment</li>
+                </ul>
+              </div>
+            </div>
+          </div>
+
+        </div><!-- End Course Content -->
+
+        <!-- Course Curriculum -->
+        <div class="course-curriculum" data-aos="fade-up" data-aos-delay="400">
+          <h3>Course Curriculum</h3>
+
+          {% if course.live_classes.all %}
+          <div class="curriculum-section">
+            <div class="section-header">
+              <h4>Live Classes</h4>
+              <span class="lessons-count">{{ course.live_classes.count }} upcoming</span>
+            </div>
+            <div class="lessons">
+              {% for live in course.live_classes.all %}
+              <div class="lesson-item">
+                <div class="lesson-info">
+                  <i class="bi bi-broadcast"></i>
+                  <span>{{ live.title }} - {{ live.scheduled_date }} at {{ live.scheduled_time }}</span>
+                </div>
+                <span class="lesson-duration">{{ live.duration_minutes }} min</span>
+              </div>
+              {% endfor %}
+            </div>
+          </div>
+          {% endif %}
+
+          {% if course.notes.all %}
+          <div class="curriculum-section">
+            <div class="section-header">
+              <h4>Course Notes & Materials</h4>
+              <span class="lessons-count">{{ course.notes.count }} items</span>
+            </div>
+            <div class="lessons">
+              {% for note in course.notes.all %}
+              <div class="lesson-item">
+                <div class="lesson-info">
+                  <i class="bi bi-file-text"></i>
+                  <span>{{ note.title }}</span>
+                </div>
+                <span class="lesson-duration">Read</span>
+              </div>
+              {% endfor %}
+            </div>
+          </div>
+          {% endif %}
+
+          {% if course.assignments.all %}
+          <div class="curriculum-section">
+            <div class="section-header">
+              <h4>Assignments</h4>
+              <span class="lessons-count">{{ course.assignments.count }} assignments</span>
+            </div>
+            <div class="lessons">
+              {% for assignment in course.assignments.all %}
+              <div class="lesson-item">
+                <div class="lesson-info">
+                  <i class="bi bi-pencil-square"></i>
+                  <span>{{ assignment.title }} (Due: {{ assignment.due_date|date:"M d" }})</span>
+                </div>
+                <span class="lesson-duration">{{ assignment.total_marks }} pts</span>
+              </div>
+              {% endfor %}
+            </div>
+          </div>
+          {% endif %}
+
+          {% if not course.live_classes.all and not course.notes.all and not course.assignments.all %}
+          <p class="text-muted italic">Curriculum items will be posted soon.</p>
+          {% endif %}
+
+        </div><!-- End Course Curriculum -->
+
+      </div>
+
+      <div class="col-lg-4">
+
+        <!-- Course Sidebar -->
+        <div class="course-sidebar" data-aos="fade-up" data-aos-delay="200">
+
+          <!-- Pricing Card -->
+          <div class="pricing-card">
+            <div class="price">
+              <span class="currency">$</span>
+              <span class="amount">{{ course.price|default:"99" }}</span>
+              <span class="period">/course</span>
+            </div>
+            <div class="original-price">${{ course.price|add:50|default:"149" }}</div>
+
+            <div class="course-features">
+              <div class="feature">
+                <i class="bi bi-clock"></i>
+                <span>Lifetime access</span>
+              </div>
+              <div class="feature">
+                <i class="bi bi-trophy"></i>
+                <span>Certificate of completion</span>
+              </div>
+              <div class="feature">
+                <i class="bi bi-phone"></i>
+                <span>Mobile and desktop access</span>
+              </div>
+            </div>
+
+            {% if is_enrolled %}
+            <a href="{% url 'student_dashboard' %}" class="btn btn-success w-100 mb-2">Already Enrolled - View in
+              Dashboard</a>
+            {% else %}
+            <form action="{% url 'enroll_course' course.id %}" method="post">
+              {% csrf_token %}
+              <button type="submit" class="btn-enroll w-100">Enroll Now</button>
+            </form>
+            {% endif %}
+            <button class="btn-preview mt-2">Preview Course</button>
+          </div><!-- End Pricing Card -->
+
+          <!-- Course Info -->
+          <div class="course-info-card">
+            <h4>Course Information</h4>
+            <div class="info-item">
+              <span class="label">Level:</span>
+              <span class="value">All Levels</span>
+            </div>
+            <div class="info-item">
+              <span class="label">Students:</span>
+              <span class="value">{{ course.enrollments.count }} enrolled</span>
+            </div>
+            <div class="info-item">
+              <span class="label">Language:</span>
+              <span class="value">English</span>
+            </div>
+            <div class="info-item">
+              <span class="label">Category:</span>
+              <span class="value">{{ course.category|default:"General" }}</span>
+            </div>
+          </div><!-- End Course Info -->
+
+        </div><!-- End Course Sidebar -->
+
+      </div>
+
+    </div>
+
+  </div>
+
+</section><!-- /Course Details Section -->
+
+<!-- Tabs Section -->
+<section id="tabs" class="tabs section">
+
+  <div class="container" data-aos="fade-up" data-aos-delay="100">
+
+    <div class="row">
+      <div class="col-lg-3">
+        <ul class="nav nav-tabs flex-column">
+          <li class="nav-item">
+            <a class="nav-link active show" data-bs-toggle="tab" href="#tab-1">Modi sit est</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" data-bs-toggle="tab" href="#tab-2">Unde praesentium sed</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" data-bs-toggle="tab" href="#tab-3">Pariatur explicabo vel</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" data-bs-toggle="tab" href="#tab-4">Nostrum qui quasi</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" data-bs-toggle="tab" href="#tab-5">Iusto ut expedita aut</a>
+          </li>
+        </ul>
+      </div>
+      <div class="col-lg-9 mt-4 mt-lg-0">
+        <div class="tab-content">
+          <div class="tab-pane active show" id="tab-1">
+            <div class="row">
+              <div class="col-lg-8 details order-2 order-lg-1">
+                <h3>Architecto ut aperiam autem id</h3>
+                <p class="fst-italic">Qui laudantium consequatur laborum sit qui ad sapiente dila parde sonata raqer a
+                  videna mareta paulona marka</p>
+                <p>Et nobis maiores eius. Voluptatibus ut enim blanditiis atque harum sint. Laborum eos ipsum ipsa odit
+                  magni. Incidunt hic ut molestiae aut qui. Est repellat minima eveniet eius et quis magni nihil.
+                  Consequatur dolorem quaerat quos qui similique accusamus nostrum rem vero</p>
+              </div>
+              <div class="col-lg-4 text-center order-1 order-lg-2">
+                <img src="{% static 'img/pics/graphic design.jpg' %}" alt="" class="img-fluid">
+              </div>
+            </div>
+          </div>
+          <div class="tab-pane" id="tab-2">
+            <div class="row">
+              <div class="col-lg-8 details order-2 order-lg-1">
+                <h3>Et blanditiis nemo veritatis excepturi</h3>
+                <p class="fst-italic">Qui laudantium consequatur laborum sit qui ad sapiente dila parde sonata raqer a
+                  videna mareta paulona marka</p>
+                <p>Ea ipsum voluptatem consequatur quis est. Illum error ullam omnis quia et reiciendis sunt sunt est.
+                  Non aliquid repellendus itaque accusamus eius et velit ipsa voluptates. Optio nesciunt eaque beatae
+                  accusamus lerode pakto madirna desera vafle de nideran pal</p>
+              </div>
+              <div class="col-lg-4 text-center order-1 order-lg-2">
+                <img src="{% static 'img/pics/graphic design.jpg' %}" alt="" class="img-fluid">
+              </div>
+            </div>
+          </div>
+          <div class="tab-pane" id="tab-3">
+            <div class="row">
+              <div class="col-lg-8 details order-2 order-lg-1">
+                <h3>Impedit facilis occaecati odio neque aperiam sit</h3>
+                <p class="fst-italic">Eos voluptatibus quo. Odio similique illum id quidem non enim fuga. Qui natus non
+                  sunt dicta dolor et. In asperiores velit quaerat perferendis aut</p>
+                <p>Iure officiis odit rerum. Harum sequi eum illum corrupti culpa veritatis quisquam. Neque
+                  necessitatibus illo rerum eum ut. Commodi ipsam minima molestiae sed laboriosam a iste odio. Earum
+                  odit nesciunt fugiat sit ullam. Soluta et harum voluptatem optio quae</p>
+              </div>
+              <div class="col-lg-4 text-center order-1 order-lg-2">
+                <img src="{% static 'img/pics/graphic design.jpg' %}" alt="" class="img-fluid">
+              </div>
+            </div>
+          </div>
+          <div class="tab-pane" id="tab-4">
+            <div class="row">
+              <div class="col-lg-8 details order-2 order-lg-1">
+                <h3>Fuga dolores inventore laboriosam ut est accusamus laboriosam dolore</h3>
+                <p class="fst-italic">Totam aperiam accusamus. Repellat consequuntur iure voluptas iure porro quis
+                  delectus</p>
+                <p>Eaque consequuntur consequuntur libero expedita in voluptas. Nostrum ipsam necessitatibus aliquam
+                  fugiat debitis quis velit. Eum ex maxime error in consequatur corporis atque. Eligendi asperiores sed
+                  qui veritatis aperiam quia a laborum inventore</p>
+              </div>
+              <div class="col-lg-4 text-center order-1 order-lg-2">
+                <img src="{% static 'img/pics/graphic design.jpg' %}" alt="" class="img-fluid">
+              </div>
+            </div>
+          </div>
+          <div class="tab-pane" id="tab-5">
+            <div class="row">
+              <div class="col-lg-8 details order-2 order-lg-1">
+                <h3>Est eveniet ipsam sindera pad rone matrelat sando reda</h3>
+                <p class="fst-italic">Omnis blanditiis saepe eos autem qui sunt debitis porro quia.</p>
+                <p>Exercitationem nostrum omnis. Ut reiciendis repudiandae minus. Omnis recusandae ut non quam ut quod
+                  eius qui. Ipsum quia odit vero atque qui quibusdam amet. Occaecati sed est sint aut vitae molestiae
+                  voluptate vel</p>
+              </div>
+              <div class="col-lg-4 text-center order-1 order-lg-2">
+                <img src="{% static 'img/pics/graphic design.jpg' %}" alt="" class="img-fluid">
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+</section><!-- /Tabs Section -->
+
+{% endblock %}
